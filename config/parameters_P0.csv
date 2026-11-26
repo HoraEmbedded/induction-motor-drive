@@ -1,0 +1,21 @@
+group,symbol,value,unit,description,convention,origin,status
+plant,P_b,4000,W,Normalization power,Presentation base only,CDC 3.2,pedagogical
+plant,U_LL_b,400,V,Reference line-to-line voltage,RMS; star equivalent,CDC 3.2,pedagogical
+plant,f_b,50,Hz,Reference electrical frequency,Electrical,CDC 3.2,pedagogical
+plant,p,2,1,Pole pairs,Four-pole machine,CDC 3.2,pedagogical
+plant,Rs,1.405,ohm,Stator resistance,Per phase; star equivalent,CDC 3.2,pedagogical
+plant,Rr0,1.395,ohm,Nominal rotor resistance,Referred to stator,CDC 3.2,pedagogical
+plant,Lls,0.005839,H,Stator leakage inductance,Referred to stator,CDC 3.2,pedagogical
+plant,Llr,0.005839,H,Rotor leakage inductance,Referred to stator,CDC 3.2,pedagogical
+plant,Lm,0.1722,H,Magnetizing inductance,Linear in P0,CDC 3.2,pedagogical
+plant,J0,0.0131,kg.m2,Total inertia,Motor and load at shaft,CDC 3.2,pedagogical
+plant,B,0.002985,N.m.s/rad,Viscous friction,Torque = B*wm,CDC 3.2,pedagogical
+plant,Vdc0,650,V,Nominal DC bus,Simulation only,CDC 3.2,pedagogical
+ctrl,psi_r_ref,0.9,Wb,Rotor flux reference,Amplitude invariant,CDC 3.2,pedagogical
+ctrl,I_b_rms,10,A,Current base,RMS; no thermal limit implied,CDC 3.2,pedagogical
+ctrl,I_max_ratio,1.5,1,I_max over peak current base,I_max = ratio*sqrt(2)*I_b_rms,CDC 3.2 (inferred),derived
+ctrl,I_trip_ratio,1.2,1,I_trip over I_max,To confirm at G0,CDC 3.2,pedagogical
+ctrl,Vlim_margin,0.95,1,SVPWM linear margin,Vlim = margin*Vdc/sqrt(3),CDC 6.2,pedagogical
+ctrl,T_lim_ratio,1.5,1,Torque limit over T_b,Absolute value,CDC 3.2,pedagogical
+ctrl,w_normal_max,0.8,1,Normal speed domain over w_b,Absolute value,CDC 3.2,pedagogical
+ctrl,w_trip,1.1,1,Overspeed trip over w_b,Absolute value,CDC 3.2,pedagogical
