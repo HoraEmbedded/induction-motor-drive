@@ -6,7 +6,7 @@
 
 **VECTOR-DRIVE X+** : modeling, control and validation of a three-phase induction motor drive in MATLAB/Simulink.
 
-> Status: **Mission 0 (setup)**. Parameters and targets are proposals pending review G0 (Gate 0). No performance is claimed yet.
+> Status: **Mission 1 (G0 baseline)**. Static parameter verification completed; dynamic and hardware performance are not claimed.
 
 ## Goal
 
@@ -46,6 +46,31 @@ Missions 0 to 11 follow the 10 work packages (WP0 to WP9) and the 8 gate reviews
 
 See [docs/PLAN.md](docs/PLAN.md) for method, schedule and gates.
 
+## G0 verification
+
+P0 contains 20 documented parameters. The Simulink model computes 17 derived quantities. TC-01 execution evidence supplied by the student confirms:
+
+| Check | Result |
+|---|---|
+| MATLAB/Simulink comparisons | 17/17 PASS |
+| CDC reference comparisons | 12/12 PASS |
+| Maximum relative error (MATLAB/Simulink) | 4.53e-16 |
+| Maximum relative error (CDC) | 1.72e-4 |
+| Physical assertion fault injection | PASS at t = 0 |
+| Nominal restoration | PASS |
+
+From the repository root in MATLAB:
+
+```matlab
+addpath("config");
+startup_project;
+tc01_parameters;
+```
+
+Expected output: `TC-01 PASS`.
+
+See [G0 review](06_reports/G0-review.md) and [execution evidence](captures/m1-tc01-pass_Neg.png). P0 is pedagogical; no real motor identification, dynamic control performance or hardware validation is claimed. Next: Clarke/Park transformations and TC-02.
+
 ## Requirements
 
 MATLAB and Simulink (exact versions recorded in `docs/tools-inventory.md`).
@@ -60,7 +85,7 @@ MIT. See `LICENSE`.
 
 **VECTOR-DRIVE X+** : modélisation, commande et validation d'un entraînement à moteur asynchrone triphasé sous MATLAB/Simulink.
 
-> Statut : **Mission 0 (mise en place)**. Les paramètres et cibles sont des propositions en attente de la revue G0 (porte 0). Aucune performance n'est déclarée.
+> Statut : **Mission 1 (référence G0)**. Vérification statique des paramètres réussie ; performances dynamiques et matérielles non validées.
 
 ## Objectif
 

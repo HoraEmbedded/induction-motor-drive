@@ -1,0 +1,116 @@
+%% TC-01: Parameter verification
+% Level 1: Simulink vs independent MATLAB calculations
+% Level 2: Simulink vs rounded CDC reference values
+% Requirements: VDX-001, VDX-003
+
+[plantParams, ctrlParams] = load_params();
+
+P = plantParams;
+C = ctrlParams;
+
+%% 1. Simulink results
+
+out = sim("derived_quantities");
+logs = out.logsout;
+
+%% 2. Independent MATLAB calculations
+
+Ls = P.Lls + P.Lm;
+Lr = P.Llr + P.Lm;
+
+sigma = 1 - P.Lm^2 / (Ls*Lr);
+
+w_b = 2*pi*P.f_b / P.p;
+T_b = P.P_b / w_b;
+
+Kt = 1.5*P.p*(P.Lm/Lr)*C.psi_r_ref;
+I_max = C.I_max_ratio*sqrt(2)*C.I_b_rms;
+
+calc = struct( ...
+    "Ls", Ls, ...
+    "Lr", Lr, ...
+    "Delta", Ls*Lr - P.Lm^2, ...
+    "sigma", sigma, ...
+    "sigmaLs", sigma*Ls, ...
+    "tau_r0", Lr/P.Rr0, ...
+    "w_b", w_b, ...
+    "T_b", T_b, ...
+    "Uph_pk", sqrt(2/3)*P.U_LL_b, ...
+    "Ib_pk", sqrt(2)*C.I_b_rms, ...
+    "I_max", I_max, ...
+    "I_trip", C.I_trip_ratio*I_max, ...
+    "V_lim", C.Vlim_margin*P.Vdc0/sqrt(3), ...
+    "kq", T_b/w_b^2, ...
+    "id_ref", C.psi_r_ref/P.Lm, ...
+    "Kt", Kt, ...
+    "iq_Tb", T_b/Kt);
+
+%% 3. Rounded CDC reference values
+
+cdc = struct( ...
+    "Ls", 0.178039, ...
+    "Lr", 0.178039, ...
+    "sigma", 0.0645168, ...
+    "sigmaLs", 0.0114865, ...
+    "tau_r0", 0.127627, ...
+    "w_b", 157.080, ...
+    "T_b", 25.465, ...
+    "id_ref", 5.226, ...
+    "Kt", 2.611, ...
+    "iq_Tb", 9.751, ...
+    "I_max", 21.21, ...
+    "I_trip", 25.46);
+
+%% 4. Two-level verification
+
+names = fieldnames(calc);
+loggedNames = logs.getElementNames;
+
+ok = true;
+
+fprintf('%-12s %16s %14s %14s\n', ...
+    'Signal', 'Simulink', 'err vs MATLAB', 'err vs CDC');
+
+for k = 1:numel(names)
+
+    n = names{k};
+
+    assert(sum(strcmp(loggedNames,n)) == 1, ...
+        'TC01:Signal', ...
+        'Missing or duplicate logged signal: %s', n);
+
+    sig = logs.getElement(n);
+    d = sig.Values.Data;
+
+    assert(~isempty(d) && isscalar(d) && isfinite(d), ...
+        'TC01:Data', ...
+        'Invalid static result: %s', n);
+
+    s = d;
+
+    % Level 1
+    e1 = abs(s - calc.(n)) / abs(calc.(n));
+
+    ok = ok && isfinite(e1) && (e1 < 1e-9);
+
+    % Level 2
+    e2 = NaN;
+
+    if isfield(cdc, n)
+
+        e2 = abs(s - cdc.(n)) / abs(cdc.(n));
+
+        ok = ok && isfinite(e2) && (e2 < 1e-3);
+
+    end
+
+    fprintf('%-12s %16.9g %14.2e %14.2e\n', ...
+        n, s, e1, e2);
+
+end
+
+%% 5. Final verdict
+
+assert(ok, 'TC-01 FAILED: see table above');
+
+disp('TC-01 PASS');

@@ -25,3 +25,11 @@
 - One commit at the end of each step.
 - Message format: type: short description (feat, fix, docs, test, chore, refactor).
 - Tags mark reviews, for example v0.1.0-G0.
+
+## Implementation policy (D-09)
+
+- Standard Simulink blocks first for dynamics, controllers and estimators.
+- MATLAB for parameter management, analysis, test automation and KPIs.
+- MATLAB Function blocks when standard blocks are unsuitable.
+- Independent numerical cross-checks for important calculations.
+- Nominal P0 maintained in config/parameters_P0.csv.

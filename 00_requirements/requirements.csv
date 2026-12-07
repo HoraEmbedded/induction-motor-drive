@@ -5,3 +5,7 @@ VDX-027,M,CTRL-FOC,TC-11,Bode margins delays,TODO,Horacia,,
 VDX-038,M,EST-RR,TC-15,Bounding and slope traces,TODO,Horacia,,
 VDX-044,M,EST-SPD,TC-27,Inspection and isolation test,TODO,Horacia,,
 VDX-052,M,MON-PERF,TC-21,Labels confusion matrix delays,TODO,Horacia,,
+VDX-001,M,PARAMS,TC-01,config/parameters_P0.csv (value unit origin status),PASS,Horacia,v0.2.0-G0,2026-12-07
+VDX-002,M,CONVENTIONS,TC-01,docs/conventions.md; full check at G1,IN_PROGRESS,Horacia,,
+VDX-003,M,PARAMS,TC-01,derived_quantities.slx assertion + 03_testbench/tc01_parameters.m,PASS,Horacia,v0.2.0-G0,2026-12-07
+VDX-077,M,TOOLS,TC-01,docs/tools-inventory.md with fallback,PASS,Horacia,v0.2.0-G0,2026-12-07
