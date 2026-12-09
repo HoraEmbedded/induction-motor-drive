@@ -3,7 +3,7 @@
 Format inspired by Keep a Changelog.
 ## [Unreleased]
 
-### G0 milestone (target v0.2.0-G0)
+## [0.2.0-G0] - 2026-12-09
 
 - Added P0 parameter sheet, MATLAB loader and startup, static Simulink model, physical assertions, TC-01 and G0 review.
 - Verified 17/17 MATLAB/Simulink comparisons and 12/12 CDC references; maximum relative errors 4.53e-16 and 1.72e-4.
