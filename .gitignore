@@ -21,3 +21,6 @@ Desktop.ini
 
 # Simulink cache redirected by startup_project
 04_results/_cache/
+
+# Local model generation scripts
+build_*.m
