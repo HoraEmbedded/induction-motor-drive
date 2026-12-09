@@ -1,5 +1,6 @@
 id,priority,component,test,evidence,status,owner,config_version,date
-VDX-004,M,TRANSFORMS,TC-02,Numerical report and signal set,TODO,Horacia,,
+VDX-004,M,TRANSFORMS,TC-02,03_testbench/tc02_transforms.m; captures/m2-transforms.png,PASS,Horacia,4ae7997,2026-12-09
+VDX-005,M,TRANSFORMS,TC-02,TC-02 power balance and gain fault (three-wire),PASS,Horacia,4ae7997,2026-12-09
 VDX-025,M,CTRL-FOC,TC-10,Matrices polynomials poles,TODO,Horacia,,
 VDX-027,M,CTRL-FOC,TC-11,Bode margins delays,TODO,Horacia,,
 VDX-038,M,EST-RR,TC-15,Bounding and slope traces,TODO,Horacia,,
