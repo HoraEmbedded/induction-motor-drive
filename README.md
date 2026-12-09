@@ -6,7 +6,7 @@
 
 **VECTOR-DRIVE X+** : modeling, control and validation of a three-phase induction motor drive in MATLAB/Simulink.
 
-> Status: **Mission 1 (G0 baseline)**. Static parameter verification completed; dynamic and hardware performance are not claimed.
+> Status: **Mission 2 validated (TC-02 PASS)**. Parameter baseline and coordinate transforms verified. Next: dynamic machine model (M3 / G1).
 
 ## Goal
 
@@ -69,11 +69,37 @@ tc01_parameters;
 
 Expected output: `TC-01 PASS`.
 
-See [G0 review](06_reports/G0-review.md) and [execution evidence](captures/m1-tc01-pass_Neg.png). P0 is pedagogical; no real motor identification, dynamic control performance or hardware validation is claimed. Next: Clarke/Park transformations and TC-02.
+See [G0 review](06_reports/G0-review.md) and [execution evidence](captures/m1-tc01-pass_Neg.png). P0 is a simulation baseline; hardware validation is outside the current scope.
+
+## M2: Clarke and Park transforms
+
+Amplitude-invariant transforms, inverse voltage reconstruction and instantaneous power balance in balanced three-wire operation.
+
+| Check | Result |
+|---|---|
+| Matrix checks (2,000 random cases) | 9/9 PASS |
+| Simulink scenarios | 4/4 PASS, 52/52 checks |
+| Maximum normalized error (excluding rotation) | 1.457e-12 (limit 1e-9) |
+| Maximum normalized signed rotation error | 5.020e-12 (limit 1e-6) |
+| Fault detection and nominal restoration | 2/2 PASS; restoration PASS |
+
+Run from the repository root in MATLAB:
+
+```matlab
+addpath("config");
+startup_project;
+report = tc02_transforms;
+```
+
+Expected output: `TC-02 PASS`. Tested in MATLAB R2024b.
+
+[Simulink model](01_system_model/transforms.slx) | [Test](03_testbench/tc02_transforms.m)
+
+![Clarke and Park validation](captures/m2-transforms.png)
 
 ## Requirements
 
-MATLAB and Simulink (exact versions recorded in `docs/tools-inventory.md`).
+MATLAB, Simulink and Motor Control Blockset (versions in `docs/tools-inventory.md`).
 
 ## License
 
@@ -85,7 +111,7 @@ MIT. See `LICENSE`.
 
 **VECTOR-DRIVE X+** : modélisation, commande et validation d'un entraînement à moteur asynchrone triphasé sous MATLAB/Simulink.
 
-> Statut : **Mission 1 (référence G0)**. Vérification statique des paramètres réussie ; performances dynamiques et matérielles non validées.
+> Statut : **Mission 2 validée (TC-02 PASS)**. Paramètres et transformations de Clarke/Park vérifiés. Prochaine étape : modèle dynamique du moteur (M3 / G1).
 
 ## Objectif
 
