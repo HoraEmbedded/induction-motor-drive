@@ -3,6 +3,14 @@
 Format inspired by Keep a Changelog.
 ## [Unreleased]
 
+## [0.3.0-M2] - 2026-12-09
+
+- Added amplitude-invariant Clarke/Park transforms and inverse voltage reconstruction in Simulink.
+- Added TC-02: 2,000 random matrix cases, four scenarios (52/52 checks), two fault tests and nominal restoration; all passed.
+- Maximum normalized errors: 1.457e-12 (non-rotation) and 5.020e-12 (signed rotation).
+- Updated VDX-004 and VDX-005 traceability and added a validation figure.
+- Kept intermediate model generation scripts local.
+
 ## [0.2.0-G0] - 2026-12-09
 
 - Added P0 parameter sheet, MATLAB loader and startup, static Simulink model, physical assertions, TC-01 and G0 review.
