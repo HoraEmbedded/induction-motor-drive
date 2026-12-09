@@ -103,10 +103,6 @@ Construire un banc d'essai numérique reproductible pour comprendre, implanter e
 
 **Question de recherche :** dans quelles conditions l'adaptation de la résistance rotorique améliore-t-elle réellement la régulation de vitesse d'une FOC, et à quel coût en calcul, sensibilité au bruit et robustesse ?
 
-## Politique d'honnêteté
-
-Une simulation n'est jamais présentée comme un essai sur moteur réel. Les calculs analytiques, les résultats simulés et les mesures matérielles sont toujours séparés.
-
 ## Licence
 
 MIT. Voir `LICENSE`.
