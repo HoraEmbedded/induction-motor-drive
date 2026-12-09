@@ -28,8 +28,8 @@
 
 ## Implementation policy (D-09)
 
-- Standard Simulink blocks first for dynamics, controllers and estimators.
+- Prefer application-specific Simulink library blocks (Motor Control Blockset, Simscape, etc.) when they match the model requirements. Use standard blocks for custom equations and supporting logic.
 - MATLAB for parameter management, analysis, test automation and KPIs.
-- MATLAB Function blocks when standard blocks are unsuitable.
-- Independent numerical cross-checks for important calculations.
+- Use MATLAB Function blocks where a custom algorithm is clearer or more suitable.
+- Verify library block conventions and cross-check key results independently.
 - Nominal P0 maintained in config/parameters_P0.csv.
